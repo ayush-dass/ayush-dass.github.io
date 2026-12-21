@@ -21,12 +21,12 @@ export function SectionDivider({
 
   return (
     <div aria-hidden="true" className="relative mx-auto max-w-6xl px-6 md:px-10">
-      {/* Soft radial gradient bridge spanning across the section boundary */}
+      {/* Soft radial gradient bridge on mobile/tablet only (desktop uses clean continuous canvas) */}
       <div
         style={{
           background: `radial-gradient(closest-side, ${colorVar} 0%, transparent 80%)`,
         }}
-        className={`pointer-events-none absolute -top-44 h-[360px] w-[620px] opacity-85 sm:-top-52 sm:h-[440px] sm:w-[820px] ${positionClass}`}
+        className={`pointer-events-none absolute -top-44 h-[360px] w-[620px] opacity-85 sm:-top-52 sm:h-[440px] sm:w-[820px] lg:hidden ${positionClass}`}
       />
       <div className="relative h-px w-full bg-gradient-to-r from-transparent via-[var(--border-strong)] to-transparent opacity-55" />
     </div>

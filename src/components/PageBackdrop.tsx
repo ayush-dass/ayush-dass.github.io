@@ -6,58 +6,47 @@ import { motion, useScroll, useTransform } from "framer-motion";
 function DesktopParallaxBackdrop() {
   const { scrollYProgress } = useScroll();
 
-  const topOrbY = useTransform(scrollYProgress, [0, 1], ["0%", "24%"]);
-  const midOrbY = useTransform(scrollYProgress, [0, 1], ["-8%", "20%"]);
-  const midOrbX = useTransform(scrollYProgress, [0, 1], ["-4%", "6%"]);
-  const bottomOrbY = useTransform(scrollYProgress, [0, 1], ["10%", "-12%"]);
+  const topOrbY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const midOrbY = useTransform(scrollYProgress, [0, 1], ["-6%", "14%"]);
+  const lowerOrbY = useTransform(scrollYProgress, [0, 1], ["8%", "-10%"]);
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Top rose/indigo atmospheric wash */}
+      {/* Top rose wash centered behind Hero */}
       <motion.div
         style={{ y: topOrbY }}
-        className="absolute -top-36 left-1/2 h-[720px] w-[1180px] -translate-x-1/2 will-change-transform"
+        className="absolute -top-44 left-1/2 h-[760px] w-[1240px] -translate-x-1/2 will-change-transform"
       >
         <div
           style={{
             background:
-              "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 72%)",
+              "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 74%)",
           }}
-          className="animate-aura-breathe-centered h-full w-full"
+          className="animate-aura-breathe-centered h-full w-full opacity-85"
         />
       </motion.div>
 
-      {/* Mid-page flowing steel-blue / blush wash */}
+      {/* Mid-left calm steel-blue wash */}
       <motion.div
         style={{
           y: midOrbY,
-          x: midOrbX,
           background:
-            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 72%)",
+            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 74%)",
         }}
-        className="absolute top-[28%] -left-56 h-[760px] w-[960px] opacity-90 will-change-transform"
+        className="absolute top-[26%] -left-56 h-[820px] w-[1040px] opacity-75 will-change-transform"
       />
 
-      {/* Secondary accent veil gliding right */}
+      {/* Lower-right whisper dusty-rose wash */}
       <motion.div
         style={{
-          y: bottomOrbY,
+          y: lowerOrbY,
           background:
-            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 72%)",
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 76%)",
         }}
-        className="absolute top-[54%] -right-48 h-[780px] w-[980px] opacity-85 will-change-transform"
-      />
-
-      {/* Bottom bookend glow behind Contact & Footer */}
-      <div
-        style={{
-          background:
-            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 74%)",
-        }}
-        className="absolute -bottom-36 left-1/2 h-[700px] w-[1100px] -translate-x-1/2 opacity-80"
+        className="absolute top-[58%] -right-52 h-[820px] w-[1040px] opacity-75 will-change-transform"
       />
 
       {/* Whisper-soft matte grain texture */}
