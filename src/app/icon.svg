@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bg { fill: #09090B; }
+    .ring { stroke: none; }
+    .fg { fill: #D5B0B0; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #F4F0EB; }
+      .ring { stroke: #112238; stroke-opacity: 0.16; stroke-width: 2; }
+      .fg { fill: #112238; }
+    }
+  </style>
+  <circle class="bg ring" cx="32" cy="32" r="30.5" />
+  <text
+    class="fg"
+    x="50%"
+    y="53%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-size="26"
+    font-weight="700"
+    letter-spacing="-0.8"
+  >
+    AD
+  </text>
+</svg>
