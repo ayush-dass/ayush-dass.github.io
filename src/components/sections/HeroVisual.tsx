@@ -190,14 +190,22 @@ export function HeroVisual() {
       aria-label="Core technologies orbit: Angular, React, TypeScript, Java, Node.js, Python, Databases, Redis, Git, REST APIs"
       className="relative mx-auto flex h-[256px] w-[256px] shrink-0 items-center justify-center sm:h-[340px] sm:w-[340px] lg:mx-0 lg:h-[470px] lg:w-[470px] xl:h-[500px] xl:w-[500px]"
     >
-      {/* Calm radial color blooms behind orbit */}
+      {/* Calm radial color blooms behind orbit (pure gradient, zero blur filter lag on mobile) */}
       <div
         aria-hidden="true"
-        className="animate-aura-breathe pointer-events-none absolute left-1/2 top-1/2 h-[66%] w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-soft)] blur-[72px]"
+        style={{
+          background:
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 100%)",
+        }}
+        className="animate-aura-breathe pointer-events-none absolute top-[6%] left-1/2 h-[88%] w-[88%] rounded-full"
       />
       <div
         aria-hidden="true"
-        className="animate-hero-bloom pointer-events-none absolute left-1/2 top-1/2 h-[46%] w-[46%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--metric-soft)] blur-[60px]"
+        style={{
+          background:
+            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 100%)",
+        }}
+        className="animate-hero-bloom pointer-events-none absolute left-1/2 top-1/2 h-[66%] w-[66%] rounded-full"
       />
 
       {/* Outer Dashed Track */}

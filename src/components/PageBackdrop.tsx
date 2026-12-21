@@ -3,46 +3,67 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 
 /**
- * Continuous fixed atmospheric canvas behind the entire document so
- * sections flow as one seamless surface with zero hard border seams.
+ * Continuous fixed atmospheric canvas behind the entire document.
+ * Uses pure radial gradients (zero heavy Gaussian blur filters) and
+ * overshoots top/bottom by 96px so iOS Safari's collapsing address bar
+ * never reveals a flat strip or causes scroll stutter.
  */
 export function PageBackdrop() {
   const { scrollYProgress } = useScroll();
 
-  // Gentle, silky scroll-linked parallax drift
-  const topOrbY = useTransform(scrollYProgress, [0, 1], ["0%", "28%"]);
-  const midOrbY = useTransform(scrollYProgress, [0, 1], ["-10%", "22%"]);
-  const midOrbX = useTransform(scrollYProgress, [0, 1], ["-4%", "8%"]);
-  const bottomOrbY = useTransform(scrollYProgress, [0, 1], ["12%", "-14%"]);
+  // Gentle, GPU-composited scroll-linked parallax drift
+  const topOrbY = useTransform(scrollYProgress, [0, 1], ["0%", "24%"]);
+  const midOrbY = useTransform(scrollYProgress, [0, 1], ["-8%", "20%"]);
+  const midOrbX = useTransform(scrollYProgress, [0, 1], ["-4%", "6%"]);
+  const bottomOrbY = useTransform(scrollYProgress, [0, 1], ["10%", "-12%"]);
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className="pointer-events-none fixed inset-x-0 -top-24 -bottom-24 -z-10 overflow-hidden"
     >
-      {/* Top sapphire atmospheric wash */}
+      {/* Top rose/indigo atmospheric wash */}
       <motion.div
-        style={{ y: topOrbY }}
-        className="animate-aura-breathe absolute -top-48 left-1/2 h-[540px] w-[960px] rounded-full bg-[var(--accent-soft)] blur-[110px]"
+        style={{
+          y: topOrbY,
+          background:
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 100%)",
+        }}
+        className="animate-aura-breathe absolute -top-32 left-1/2 h-[640px] w-[1080px] -translate-x-1/2 will-change-transform"
       />
 
-      {/* Mid-page flowing emerald / slate wash */}
+      {/* Mid-page flowing blue/slate wash */}
       <motion.div
-        style={{ y: midOrbY, x: midOrbX }}
-        className="absolute top-[34%] -left-48 h-[520px] w-[720px] rounded-full bg-[var(--metric-soft)] opacity-75 blur-[120px]"
+        style={{
+          y: midOrbY,
+          x: midOrbX,
+          background:
+            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 100%)",
+        }}
+        className="absolute top-[30%] -left-56 h-[680px] w-[860px] opacity-80 will-change-transform"
       />
 
-      {/* Secondary cool accent veil gliding right */}
+      {/* Secondary accent veil gliding right */}
       <motion.div
-        style={{ y: bottomOrbY }}
-        className="absolute top-[60%] -right-40 h-[560px] w-[740px] rounded-full bg-[var(--accent-soft)] opacity-70 blur-[130px]"
+        style={{
+          y: bottomOrbY,
+          background:
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 100%)",
+        }}
+        className="absolute top-[56%] -right-48 h-[720px] w-[880px] opacity-75 will-change-transform"
       />
 
       {/* Bottom bookend glow behind Contact & Footer */}
-      <div className="absolute -bottom-48 left-1/2 h-[480px] w-[880px] -translate-x-1/2 rounded-full bg-[var(--accent-soft)] opacity-65 blur-[120px]" />
+      <div
+        style={{
+          background:
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 100%)",
+        }}
+        className="absolute -bottom-32 left-1/2 h-[620px] w-[980px] -translate-x-1/2 opacity-70"
+      />
 
-      {/* Whisper-soft matte grain texture to prevent dark-mode gradient banding */}
-      <div className="bg-noise-grain absolute inset-0" />
+      {/* Whisper-soft matte grain texture (desktop/tablet only to keep mobile scrolling silky) */}
+      <div className="bg-noise-grain absolute inset-0 hidden sm:block" />
     </div>
   );
 }
