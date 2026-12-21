@@ -337,6 +337,21 @@ textarea::-webkit-scrollbar-corner {
   animation: aura-breathe 12s ease-in-out infinite;
 }
 
+@keyframes aura-breathe-centered {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.95;
+  }
+}
+
+.animate-aura-breathe-centered {
+  animation: aura-breathe-centered 12s ease-in-out infinite;
+}
+
 /* Gentle radar pulse ring for Local Navigation preview */
 @keyframes radar-pulse {
   0% {
@@ -440,6 +455,7 @@ textarea::-webkit-scrollbar-corner {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-aura-breathe,
+  .animate-aura-breathe-centered,
   .animate-radar-pulse,
   .animate-orbit-slow,
   .animate-orbit-reverse,
