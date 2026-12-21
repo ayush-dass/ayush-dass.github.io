@@ -22,6 +22,9 @@
 
 :root {
   color-scheme: light;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-plus-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, monospace;
   --bg: #f4f0eb;
   --bg-elevated: #fbf9f6;
   --bg-subtle: #ebe5de;
