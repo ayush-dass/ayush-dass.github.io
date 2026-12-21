@@ -232,7 +232,7 @@ export function Contact() {
                       aria-describedby={
                         errors.name ? "contact-name-error" : undefined
                       }
-                      className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none disabled:opacity-60"
+                      className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-all duration-200 focus:border-[var(--accent)]/55 focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none disabled:opacity-60"
                     />
                     {errors.name && (
                       <p
@@ -270,7 +270,7 @@ export function Contact() {
                       aria-describedby={
                         errors.email ? "contact-email-error" : undefined
                       }
-                      className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none disabled:opacity-60"
+                      className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-all duration-200 focus:border-[var(--accent)]/55 focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none disabled:opacity-60"
                     />
                     {errors.email && (
                       <p
@@ -308,7 +308,7 @@ export function Contact() {
                     aria-describedby={
                       errors.message ? "contact-message-error" : undefined
                     }
-                    className="w-full resize-y rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none disabled:opacity-60"
+                    className="w-full resize-y rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-all duration-200 focus:border-[var(--accent)]/55 focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none disabled:opacity-60"
                   />
                   {errors.message && (
                     <p

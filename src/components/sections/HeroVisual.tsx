@@ -188,7 +188,7 @@ export function HeroVisual() {
     <motion.div
       style={isDesktop ? { y: parallaxY } : undefined}
       aria-label="Core technologies orbit: Angular, React, TypeScript, Java, Node.js, Python, Databases, Redis, Git, REST APIs"
-      className="relative mx-auto flex h-[256px] w-[256px] shrink-0 items-center justify-center sm:h-[340px] sm:w-[340px] lg:mx-0 lg:h-[470px] lg:w-[470px] xl:h-[500px] xl:w-[500px]"
+      className="relative mx-auto flex h-[256px] w-[256px] shrink-0 items-center justify-center sm:h-[340px] sm:w-[340px] lg:mx-0 lg:h-[min(460px,56svh)] lg:w-[min(460px,56svh)] xl:h-[min(500px,62svh)] xl:w-[min(500px,62svh)]"
     >
       {/* Calm radial color blooms behind orbit (pure gradient, zero blur filter lag on mobile) */}
       <div

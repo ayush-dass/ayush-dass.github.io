@@ -65,7 +65,7 @@ export const portfolioData = {
     role: "IT Engineer",
     company: "Keysight Technologies",
     currentLocation: "Gurugram, Haryana",
-    homeLocation: "Guwahati, India",
+    homeLocation: "Guwahati, Assam",
     email: "ayush.2212.das@gmail.com",
     githubUrl: "https://github.com/ayush-dass",
     headline: "Engineering reliable enterprise systems & modern full-stack products.",

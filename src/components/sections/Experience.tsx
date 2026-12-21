@@ -83,13 +83,7 @@ export function Experience() {
                           <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--ink)]">
                             {role.role}
                           </h3>
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider ${
-                              role.type === "Full-Time"
-                                ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                                : "bg-[var(--bg-subtle)] text-[var(--ink-secondary)]"
-                            }`}
-                          >
+                          <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--accent)]">
                             {role.type}
                           </span>
                         </div>

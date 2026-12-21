@@ -82,7 +82,7 @@ export function Projects() {
                     </p>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+                  <div className="mt-5 flex flex-col gap-3 border-t border-[var(--border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-wrap gap-1.5">
                       {project.stack.slice(0, 4).map((tech) => (
                         <span
@@ -99,8 +99,8 @@ export function Projects() {
                       )}
                     </div>
 
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
-                      Case study
+                    <span className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-2 text-xs font-medium text-[var(--ink)] transition-colors group-hover:border-[var(--accent)]/40 group-hover:text-[var(--accent)] sm:w-auto sm:justify-start sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+                      <span>Case study</span>
                       <ArrowUpRight
                         className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         strokeWidth={1.9}

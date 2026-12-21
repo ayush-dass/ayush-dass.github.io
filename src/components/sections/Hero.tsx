@@ -17,9 +17,9 @@ export function Hero() {
         className="hero-dot-grid pointer-events-none absolute inset-0"
       />
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-6 pt-24 pb-14 sm:pt-28 sm:pb-16 md:px-10">
-        {/* Main Hero Row: vertically centered beside the revolving skills orbit */}
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
+      <div className="relative mx-auto max-w-6xl px-6 md:px-10">
+        {/* Main Hero Viewport Row: always fills the initial screen height cleanly */}
+        <div className="grid min-h-[100svh] grid-cols-1 content-center items-center gap-8 pt-24 pb-10 lg:grid-cols-12 lg:gap-8 lg:pt-24 lg:pb-12">
           <div className="relative z-10 min-w-0 lg:col-span-7">
             {/* Status Eyebrow */}
             <motion.div
@@ -108,12 +108,12 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Key Impact Strip */}
+        {/* Key Impact Strip (sits cleanly just below the opening viewport) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.36, ease: EASE_EDITORIAL }}
-          className="relative z-10 mt-10 grid grid-cols-2 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] sm:mt-14 lg:mt-16 lg:grid-cols-4"
+          className="relative z-10 mb-14 grid grid-cols-2 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] sm:mb-20 lg:grid-cols-4"
         >
           {portfolioData.impactMetrics.map((metric, idx) => (
             <div
