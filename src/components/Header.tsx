@@ -155,6 +155,10 @@ export function Header() {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 w-full px-4 pt-3 sm:px-6 md:px-10">
         <div className="mx-auto max-w-6xl">
           <div
+            style={{
+              WebkitBackdropFilter: "blur(18px) saturate(140%)",
+              backdropFilter: "blur(18px) saturate(140%)",
+            }}
             className={`pointer-events-auto flex h-14 items-center justify-between rounded-full border px-3 pl-3.5 transition-all duration-300 sm:h-[60px] sm:px-4 ${
               scrolled || mobileOpen
                 ? "glass-surface border-[var(--border-strong)] shadow-[var(--shadow-nav)]"

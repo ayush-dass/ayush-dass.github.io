@@ -18,15 +18,15 @@ export default function HomePage() {
       <Header />
       <main id="main-content" className="relative z-10 flex-1">
         <Hero />
-        <SectionDivider />
+        <SectionDivider tone="metric" align="left" />
         <Experience />
-        <SectionDivider />
+        <SectionDivider tone="accent" align="right" />
         <Projects />
-        <SectionDivider />
+        <SectionDivider tone="metric" align="center" />
         <Skills />
-        <SectionDivider />
+        <SectionDivider tone="accent" align="left" />
         <Education />
-        <SectionDivider />
+        <SectionDivider tone="metric" align="right" />
         <Contact />
       </main>
       <Footer />

@@ -174,8 +174,8 @@ button:not(:disabled),
 /* Refined glass surface */
 .glass-surface {
   background-color: var(--surface-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
 /* Subtle editorial card shadow */

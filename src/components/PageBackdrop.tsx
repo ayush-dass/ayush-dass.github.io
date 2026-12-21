@@ -77,47 +77,56 @@ function MobileStaticBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
     >
+      {/* Hero top rose wash */}
       <div
         style={{
           background:
-            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 72%)",
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 86%)",
         }}
-        className="absolute -top-40 left-1/2 h-[680px] w-[1080px] -translate-x-1/2"
+        className="absolute -top-44 left-1/2 h-[980px] w-[1240px] -translate-x-1/2"
+      />
+      {/* Hero steel-blue wash */}
+      <div
+        style={{
+          background:
+            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 86%)",
+        }}
+        className="absolute top-[120px] -left-56 h-[980px] w-[1080px]"
       />
       <div
         style={{
           background:
-            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 72%)",
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 86%)",
         }}
-        className="absolute top-[20%] -left-56 h-[740px] w-[860px] opacity-90"
+        className="absolute top-[20%] -right-56 h-[1080px] w-[1180px]"
       />
       <div
         style={{
           background:
-            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 72%)",
+            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 86%)",
         }}
-        className="absolute top-[42%] -right-52 h-[740px] w-[860px] opacity-85"
+        className="absolute top-[40%] -left-56 h-[1080px] w-[1180px]"
       />
       <div
         style={{
           background:
-            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 72%)",
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 86%)",
         }}
-        className="absolute top-[63%] -left-52 h-[740px] w-[860px] opacity-85"
+        className="absolute top-[60%] -right-56 h-[1080px] w-[1180px]"
       />
       <div
         style={{
           background:
-            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 72%)",
+            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 86%)",
         }}
-        className="absolute top-[80%] -right-48 h-[720px] w-[860px] opacity-80"
+        className="absolute top-[76%] -left-56 h-[1020px] w-[1140px]"
       />
       <div
         style={{
           background:
-            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 74%)",
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 86%)",
         }}
-        className="absolute -bottom-36 left-1/2 h-[680px] w-[1040px] -translate-x-1/2 opacity-85"
+        className="absolute -bottom-44 left-1/2 h-[980px] w-[1280px] -translate-x-1/2"
       />
     </div>
   );
