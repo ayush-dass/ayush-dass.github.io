@@ -19,14 +19,14 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-6 md:px-10">
         {/* Main Hero Viewport Row: always fills the initial screen height cleanly */}
-        <div className="grid min-h-[100svh] grid-cols-1 content-center items-center gap-8 pt-24 pb-10 lg:grid-cols-12 lg:gap-8 lg:pt-24 lg:pb-12">
+        <div className="grid min-h-[100svh] grid-cols-1 content-center items-center gap-8 pt-24 pb-10 lg:grid-cols-12 lg:gap-8 lg:pt-[clamp(4.75rem,9svh,6rem)] lg:pb-8">
           <div className="relative z-10 min-w-0 lg:col-span-7">
             {/* Status Eyebrow */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
-              className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1.5 shadow-[var(--shadow-card)]"
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1.5 shadow-[var(--shadow-card)] lg:mb-[clamp(1rem,2.6svh,1.75rem)]"
             >
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--metric)] opacity-60" />
@@ -52,7 +52,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.12, ease: EASE_EDITORIAL }}
-              className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--ink)] sm:text-5xl lg:text-[56px] xl:text-[62px]"
+              className="font-display text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--ink)] sm:text-5xl lg:text-[clamp(2.4rem,min(4.2vw,6.8svh),3.875rem)]"
             >
               {portfolioData.profile.headline}
             </motion.h1>
@@ -61,7 +61,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: EASE_EDITORIAL }}
-              className="mt-6 max-w-xl text-base leading-[1.7] text-[var(--ink-secondary)] sm:text-[17px]"
+              className="mt-5 max-w-xl text-base leading-[1.68] text-[var(--ink-secondary)] sm:text-[17px] lg:mt-[clamp(1rem,2.4svh,1.5rem)]"
             >
               {portfolioData.profile.summary}
             </motion.p>
@@ -71,7 +71,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.28, ease: EASE_EDITORIAL }}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              className="mt-7 flex flex-wrap items-center gap-3 lg:mt-[clamp(1.25rem,3svh,2rem)]"
             >
               <SmoothAnchor
                 href="#projects"

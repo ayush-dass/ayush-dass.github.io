@@ -74,17 +74,10 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Proportionally scale rem-based typography & spacing on smaller or shorter laptops */
-@media (min-width: 1024px) and (max-width: 1439px),
-  (min-width: 1024px) and (max-height: 760px) {
+/* Keep layout balanced on smaller laptops without shrinking container width drastically */
+@media (min-width: 1024px) and (max-width: 1439px) {
   html {
-    font-size: 14.5px;
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 660px) {
-  html {
-    font-size: 13.5px;
+    font-size: 15px;
   }
 }
 
