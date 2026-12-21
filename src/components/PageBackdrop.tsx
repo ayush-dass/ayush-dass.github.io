@@ -16,7 +16,7 @@ function DesktopParallaxBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Top rose/indigo atmospheric wash (separated transform wrapper to avoid clashing with breathing) */}
+      {/* Top rose/indigo atmospheric wash */}
       <motion.div
         style={{ y: topOrbY }}
         className="absolute -top-36 left-1/2 h-[720px] w-[1180px] -translate-x-1/2 will-change-transform"
@@ -67,11 +67,48 @@ function DesktopParallaxBackdrop() {
 }
 
 /**
- * Continuous fixed atmospheric canvas behind <main>.
- * - Mobile / touch (<1024px): single static GPU-painted multi-radial layer
- *   with ZERO scroll listeners so section transitions & stopping never stutter.
- * - Desktop (>=1024px): mounts gentle scroll-linked parallax washes + grain.
+ * Mobile / touch (<1024px): exact same 4 gradient positions and sizes as desktop,
+ * rendered statically in one GPU layer with zero scroll listeners or transform
+ * animations so section transitions and stopping never stutter.
  */
+function MobileStaticBackdrop() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 -top-28 -bottom-28 z-0 overflow-hidden transform-gpu"
+    >
+      <div
+        style={{
+          background:
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 72%)",
+        }}
+        className="absolute -top-36 left-1/2 h-[720px] w-[1180px] -translate-x-1/2"
+      />
+      <div
+        style={{
+          background:
+            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 72%)",
+        }}
+        className="absolute top-[28%] -left-56 h-[760px] w-[960px] opacity-90"
+      />
+      <div
+        style={{
+          background:
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 72%)",
+        }}
+        className="absolute top-[54%] -right-48 h-[780px] w-[980px] opacity-85"
+      />
+      <div
+        style={{
+          background:
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 74%)",
+        }}
+        className="absolute -bottom-36 left-1/2 h-[700px] w-[1100px] -translate-x-1/2 opacity-80"
+      />
+    </div>
+  );
+}
+
 export function PageBackdrop() {
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -83,18 +120,5 @@ export function PageBackdrop() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  if (isDesktop) {
-    return <DesktopParallaxBackdrop />;
-  }
-
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        background:
-          "radial-gradient(85% 42% at 50% 6%, var(--accent-soft) 0%, transparent 72%), radial-gradient(80% 38% at 0% 42%, var(--metric-soft) 0%, transparent 72%), radial-gradient(80% 40% at 100% 72%, var(--accent-soft) 0%, transparent 72%), radial-gradient(85% 36% at 50% 100%, var(--accent-soft) 0%, transparent 76%)",
-      }}
-      className="pointer-events-none fixed inset-x-0 -top-28 -bottom-28 z-0 transform-gpu"
-    />
-  );
+  return isDesktop ? <DesktopParallaxBackdrop /> : <MobileStaticBackdrop />;
 }
