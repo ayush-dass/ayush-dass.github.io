@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Download } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { EASE_EDITORIAL } from "../MotionPrimitives";
 import { SmoothAnchor } from "../SmoothAnchor";
@@ -71,7 +71,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.28, ease: EASE_EDITORIAL }}
-              className="mt-7 flex flex-wrap items-center gap-3 lg:mt-[clamp(1.25rem,3svh,2rem)]"
+              className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:justify-start lg:mt-[clamp(1.25rem,3svh,2rem)]"
             >
               <SmoothAnchor
                 href="#projects"
@@ -94,6 +94,18 @@ export function Hero() {
                   strokeWidth={1.8}
                 />
               </SmoothAnchor>
+
+              <a
+                href={portfolioData.profile.resumeUrl}
+                download="Ayush_Das_Resume.pdf"
+                className="group inline-flex items-center gap-2 rounded-full px-3.5 py-2.5 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
+              >
+                <Download
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
+                  strokeWidth={1.8}
+                />
+                <span>Resume</span>
+              </a>
             </motion.div>
           </div>
 

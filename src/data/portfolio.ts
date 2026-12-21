@@ -68,6 +68,7 @@ export const portfolioData = {
     homeLocation: "Guwahati, Assam",
     email: "ayush.2212.das@gmail.com",
     githubUrl: "https://github.com/ayush-dass",
+    resumeUrl: "/Ayush_Das_Resume.pdf",
     headline: "Engineering reliable enterprise systems & modern full-stack products.",
     summary:
       "Full-stack software engineer at Keysight Technologies building trade compliance automation, supplier platforms, and high-throughput web applications with Angular, React, Java Spring Boot, and Node.js.",
