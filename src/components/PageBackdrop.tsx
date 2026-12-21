@@ -67,43 +67,57 @@ function DesktopParallaxBackdrop() {
 }
 
 /**
- * Mobile / touch (<1024px): exact same 4 gradient positions and sizes as desktop,
- * rendered statically in one GPU layer with zero scroll listeners or transform
- * animations so section transitions and stopping never stutter.
+ * Mobile / touch (<1024px): anchored to the document itself (position: absolute)
+ * instead of position: fixed. When mobile Chrome collapses or expands its URL bar,
+ * viewport height changes NEVER move or repaint a single pixel of the gradient.
  */
 function MobileStaticBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 -top-28 -bottom-28 z-0 overflow-hidden transform-gpu"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
     >
       <div
         style={{
           background:
             "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 72%)",
         }}
-        className="absolute -top-36 left-1/2 h-[720px] w-[1180px] -translate-x-1/2"
+        className="absolute -top-40 left-1/2 h-[680px] w-[1080px] -translate-x-1/2"
       />
       <div
         style={{
           background:
             "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 72%)",
         }}
-        className="absolute top-[28%] -left-56 h-[760px] w-[960px] opacity-90"
+        className="absolute top-[20%] -left-56 h-[740px] w-[860px] opacity-90"
       />
       <div
         style={{
           background:
             "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 72%)",
         }}
-        className="absolute top-[54%] -right-48 h-[780px] w-[980px] opacity-85"
+        className="absolute top-[42%] -right-52 h-[740px] w-[860px] opacity-85"
+      />
+      <div
+        style={{
+          background:
+            "radial-gradient(closest-side, var(--metric-soft) 0%, transparent 72%)",
+        }}
+        className="absolute top-[63%] -left-52 h-[740px] w-[860px] opacity-85"
+      />
+      <div
+        style={{
+          background:
+            "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 72%)",
+        }}
+        className="absolute top-[80%] -right-48 h-[720px] w-[860px] opacity-80"
       />
       <div
         style={{
           background:
             "radial-gradient(closest-side, var(--accent-soft) 0%, transparent 74%)",
         }}
-        className="absolute -bottom-36 left-1/2 h-[700px] w-[1100px] -translate-x-1/2 opacity-80"
+        className="absolute -bottom-36 left-1/2 h-[680px] w-[1040px] -translate-x-1/2 opacity-85"
       />
     </div>
   );
