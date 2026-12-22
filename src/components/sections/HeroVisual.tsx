@@ -236,15 +236,21 @@ export function HeroVisual() {
             <div
               key={item.id}
               style={{ left: `${xPct}%`, top: `${yPct}%` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2"
+              className="absolute -translate-x-1/2 -translate-y-1/2 hover:z-20"
             >
               <div
-                title={item.label}
-                className={`animate-skills-counter-outer flex h-9 w-9 items-center justify-center rounded-full border bg-[var(--bg-elevated)]/92 shadow-[var(--shadow-card)] backdrop-blur-md transition-colors sm:h-10 sm:w-10 lg:h-11 lg:w-11 ${toneClasses(
+                aria-label={item.label}
+                className={`group animate-skills-counter-outer relative flex h-9 w-9 items-center justify-center rounded-full border bg-[var(--bg-elevated)]/92 shadow-[var(--shadow-card)] backdrop-blur-md transition-colors hover:scale-105 sm:h-10 sm:w-10 lg:h-11 lg:w-11 ${toneClasses(
                   item.tone
                 )}`}
               >
                 {item.content}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 px-2.5 py-1 font-mono text-[10px] font-medium text-[var(--ink)] opacity-0 shadow-[var(--shadow-card)] backdrop-blur-md transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100 lg:block"
+                >
+                  {item.label}
+                </span>
               </div>
             </div>
           );
@@ -261,15 +267,21 @@ export function HeroVisual() {
             <div
               key={item.id}
               style={{ left: `${xPct}%`, top: `${yPct}%` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2"
+              className="absolute -translate-x-1/2 -translate-y-1/2 hover:z-20"
             >
               <div
-                title={item.label}
-                className={`animate-skills-counter-inner flex h-8 w-8 items-center justify-center rounded-full border bg-[var(--bg-elevated)]/92 shadow-[var(--shadow-card)] backdrop-blur-md transition-colors sm:h-9 sm:w-9 lg:h-10 lg:w-10 ${toneClasses(
+                aria-label={item.label}
+                className={`group animate-skills-counter-inner relative flex h-8 w-8 items-center justify-center rounded-full border bg-[var(--bg-elevated)]/92 shadow-[var(--shadow-card)] backdrop-blur-md transition-colors hover:scale-105 sm:h-9 sm:w-9 lg:h-10 lg:w-10 ${toneClasses(
                   item.tone
                 )}`}
               >
                 {item.content}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 px-2.5 py-1 font-mono text-[10px] font-medium text-[var(--ink)] opacity-0 shadow-[var(--shadow-card)] backdrop-blur-md transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100 lg:block"
+                >
+                  {item.label}
+                </span>
               </div>
             </div>
           );

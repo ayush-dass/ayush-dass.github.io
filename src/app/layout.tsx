@@ -1,14 +1,23 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { MotionRoot } from "@/components/MotionPrimitives";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { portfolioData } from "@/data/portfolio";
 
+const SITE_URL = "https://ayush-dass.github.io";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${portfolioData.profile.name} — ${portfolioData.profile.role}`,
   description:
     "Portfolio of Ayush Das, IT Engineer at Keysight Technologies specializing in full-stack engineering with Angular, React, Java Spring Boot, Node.js, and data analytics.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Ayush Das",
     "Software Engineer",
@@ -23,18 +32,34 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: portfolioData.profile.name, url: portfolioData.profile.githubUrl }],
   creator: portfolioData.profile.name,
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [{ url: "/icon-dark.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title: `${portfolioData.profile.name} — ${portfolioData.profile.role}`,
     description:
       "Engineering scalable enterprise systems, supplier compliance workflows, and modern full-stack web experiences.",
+    url: SITE_URL,
+    siteName: portfolioData.profile.name,
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${portfolioData.profile.name} — ${portfolioData.profile.role} at ${portfolioData.profile.company}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${portfolioData.profile.name} — ${portfolioData.profile.role}`,
     description:
       "IT Engineer at Keysight Technologies specializing in Angular, React, Java Spring Boot, and Node.js.",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -59,6 +84,16 @@ const themeInitScript = `
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
     document.documentElement.classList.toggle('dark', isDark);
+    var color = isDark ? '#09090b' : '#f4f0eb';
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    if (metas.length > 0) {
+      metas.forEach(function(m) { m.content = color; });
+    } else {
+      var m = document.createElement('meta');
+      m.name = 'theme-color';
+      m.content = color;
+      document.head.appendChild(m);
+    }
   } catch (e) {}
 })();
 `;
@@ -67,10 +102,11 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: portfolioData.profile.name,
+  url: SITE_URL,
   jobTitle: portfolioData.profile.role,
   worksFor: {
     "@type": "Organization",
-    name: "Keysight Technologies",
+    name: portfolioData.profile.company,
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",
@@ -79,9 +115,15 @@ const jsonLd = {
   sameAs: [portfolioData.profile.githubUrl],
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Guwahati",
+    addressLocality: "Gurugram",
+    addressRegion: "Haryana",
     addressCountry: "IN",
   },
+  homeLocation: {
+    "@type": "Place",
+    name: portfolioData.profile.homeLocation,
+  },
+  knowsAbout: portfolioData.skills.flatMap((category) => category.skills),
 };
 
 export default function RootLayout({
@@ -92,17 +134,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
@@ -110,12 +141,6 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen antialiased">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--bg)]"
-        >
-          Skip to main content
-        </a>
         <ThemeProvider>
           <MotionRoot>
             <SmoothScrollProvider>{children}</SmoothScrollProvider>

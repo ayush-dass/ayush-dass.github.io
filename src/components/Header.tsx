@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Github, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Github, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import {
   cancelSmoothScroll,
@@ -13,6 +13,7 @@ import {
 } from "@/lib/smoothScroll";
 import { useTheme } from "./ThemeProvider";
 import { EASE_EDITORIAL } from "./MotionPrimitives";
+import { triggerCommandPalette } from "./CommandPalette";
 
 const NAV_ITEMS = [
   { id: "experience", index: "01", label: "Experience" },
@@ -30,6 +31,7 @@ export function Header() {
 
   // Prevents scroll-spy updates while programmatic smooth scroll is running
   const isProgrammaticScrollRef = useRef(false);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
 
   const computeActiveSection = useCallback(() => {
     const scrollY = window.scrollY;
@@ -96,7 +98,10 @@ export function Header() {
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileOpen(false);
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        window.setTimeout(() => mobileToggleRef.current?.focus(), 0);
+      }
     };
     document.body.style.overflow = "hidden";
     pauseSmoothScroll();
@@ -185,6 +190,7 @@ export function Header() {
                   <a
                     key={item.id}
                     href={`#${item.id}`}
+                    aria-current={isActive ? "location" : undefined}
                     onClick={(e) => handleNavClick(e, item.id)}
                     className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
                       isActive
@@ -212,6 +218,16 @@ export function Header() {
 
             {/* Actions */}
             <div className="flex items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={triggerCommandPalette}
+                aria-label="Open command palette"
+                className="hidden h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 font-mono text-[11px] font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)] lg:inline-flex"
+              >
+                <Search className="h-3.5 w-3.5" strokeWidth={1.8} />
+                <span>Ctrl+K</span>
+              </button>
+
               <motion.a
                 whileTap={{ scale: 0.92 }}
                 href={portfolioData.profile.githubUrl}
@@ -270,6 +286,7 @@ export function Header() {
 
               {/* Animated Mobile Menu Toggle */}
               <motion.button
+                ref={mobileToggleRef}
                 type="button"
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setMobileOpen((prev) => !prev)}
@@ -332,6 +349,7 @@ export function Header() {
                       <motion.a
                         key={item.id}
                         href={`#${item.id}`}
+                        aria-current={isActive ? "location" : undefined}
                         initial={{ opacity: 0, x: -8 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{

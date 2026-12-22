@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { portfolioData, type ProjectItem } from "@/data/portfolio";
+import { OPEN_PROJECT_EVENT } from "@/components/CommandPalette";
 import { Reveal, SectionHeading } from "../MotionPrimitives";
 import { ProjectVisual } from "./ProjectVisuals";
 import { ProjectDrawer } from "./ProjectDrawer";
@@ -11,6 +12,18 @@ export function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
+
+  useEffect(() => {
+    const onOpenProject = (event: Event) => {
+      const custom = event as CustomEvent<{ projectId?: string }>;
+      const match = portfolioData.projects.find(
+        (p) => p.id === custom.detail?.projectId
+      );
+      if (match) setSelectedProject(match);
+    };
+    window.addEventListener(OPEN_PROJECT_EVENT, onOpenProject);
+    return () => window.removeEventListener(OPEN_PROJECT_EVENT, onOpenProject);
+  }, []);
 
   return (
     <section id="projects" className="relative py-20 sm:py-28">
@@ -116,6 +129,8 @@ export function Projects() {
 
       <ProjectDrawer
         project={selectedProject}
+        projects={portfolioData.projects}
+        onSelectProject={(project) => setSelectedProject(project)}
         onClose={() => setSelectedProject(null)}
       />
     </section>

@@ -22,9 +22,9 @@
 
 :root {
   color-scheme: light;
-  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
-  --font-plus-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-inter: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-plus-jakarta: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
   --bg: #f4f0eb;
   --bg-elevated: #fbf9f6;
   --bg-subtle: #ebe5de;
@@ -288,16 +288,6 @@ textarea::-webkit-scrollbar-corner {
   }
 }
 
-.animate-hero-spin-outer {
-  transform-origin: 230px 230px;
-  animation: radar-orbit 68s linear infinite;
-}
-
-.animate-hero-spin-inner {
-  transform-origin: 230px 230px;
-  animation: radar-orbit 44s linear infinite reverse;
-}
-
 .animate-hero-bloom {
   animation: hero-bloom 10s ease-in-out infinite;
 }
@@ -322,6 +312,16 @@ textarea::-webkit-scrollbar-corner {
 
 .animate-skills-counter-inner {
   animation: radar-orbit 38s linear infinite;
+}
+
+/* Gently pause the hovered orbit ring & its counter-rotating badges on desktop */
+@media (hover: hover) and (pointer: fine) {
+  .animate-skills-orbit-outer:hover,
+  .animate-skills-orbit-outer:hover .animate-skills-counter-outer,
+  .animate-skills-orbit-inner:hover,
+  .animate-skills-orbit-inner:hover .animate-skills-counter-inner {
+    animation-play-state: paused;
+  }
 }
 
 /* Calm breathing aura for Hero background */
@@ -467,8 +467,6 @@ textarea::-webkit-scrollbar-corner {
   .animate-bar-breathe-a,
   .animate-bar-breathe-b,
   .bar-sheen-overlay::after,
-  .animate-hero-spin-outer,
-  .animate-hero-spin-inner,
   .animate-hero-bloom,
   .animate-hero-core-ring,
   .animate-skills-orbit-outer,

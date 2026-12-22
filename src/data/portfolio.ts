@@ -38,7 +38,6 @@ export interface ProjectItem {
   highlights: string[];
   outcomes: { label: string; value: string }[];
   stack: string[];
-  githubUrl?: string;
   liveUrl?: string;
 }
 

@@ -4,14 +4,24 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Lenis from "lenis";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Calendar, CheckCircle2, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  CheckCircle2,
+  X,
+} from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 import { EASE_EDITORIAL } from "../MotionPrimitives";
 import { ProjectVisual } from "./ProjectVisuals";
+import { ProjectArchitecture } from "./ProjectArchitecture";
 import { pauseSmoothScroll, resumeSmoothScroll } from "@/lib/smoothScroll";
 
 interface ProjectDrawerProps {
   project: ProjectItem | null;
+  projects: ProjectItem[];
+  onSelectProject: (project: ProjectItem) => void;
   onClose: () => void;
 }
 
@@ -55,9 +65,25 @@ function DrawerScrollBody({ children }: { children: ReactNode }) {
   );
 }
 
-export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
+export function ProjectDrawer({
+  project,
+  projects,
+  onSelectProject,
+  onClose,
+}: ProjectDrawerProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [mounted, setMounted] = useState(false);
+
+  const currentIndex = project
+    ? projects.findIndex((p) => p.id === project.id)
+    : -1;
+  const prevProject =
+    currentIndex >= 0
+      ? projects[(currentIndex - 1 + projects.length) % projects.length]
+      : null;
+  const nextProject =
+    currentIndex >= 0 ? projects[(currentIndex + 1) % projects.length] : null;
 
   useEffect(() => {
     setMounted(true);
@@ -68,7 +94,36 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
     const previouslyFocused = document.activeElement as HTMLElement | null;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key === "ArrowLeft" && prevProject && projects.length > 1) {
+        onSelectProject(prevProject);
+        return;
+      }
+
+      if (event.key === "ArrowRight" && nextProject && projects.length > 1) {
+        onSelectProject(nextProject);
+        return;
+      }
+
+      if (event.key === "Tab" && panelRef.current) {
+        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     document.body.style.overflow = "hidden";
@@ -85,7 +140,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
       window.removeEventListener("keydown", handleKeyDown);
       previouslyFocused?.focus();
     };
-  }, [project, onClose]);
+  }, [project, prevProject, nextProject, projects.length, onSelectProject, onClose]);
 
   if (!mounted) return null;
 
@@ -97,6 +152,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-drawer-title"
+          aria-describedby="project-drawer-desc"
         >
           {/* Backdrop */}
           <motion.div
@@ -110,6 +166,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
 
           {/* Panel */}
           <motion.div
+            ref={panelRef}
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.98 }}
@@ -134,7 +191,10 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 >
                   {project.title}
                 </h3>
-                <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+                <p
+                  id="project-drawer-desc"
+                  className="mt-0.5 text-sm text-[var(--ink-secondary)]"
+                >
                   {project.subtitle}
                 </p>
               </div>
@@ -164,6 +224,9 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                   {project.summary}
                 </p>
               </div>
+
+              {/* System Architecture Flow */}
+              <ProjectArchitecture type={project.visual} />
 
               {/* Outcomes grid */}
               <div>
@@ -240,6 +303,39 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 </div>
               )}
             </DrawerScrollBody>
+
+            {/* Previous / Next Case Study Footer */}
+            {projects.length > 1 && prevProject && nextProject && (
+              <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3.5 sm:px-8">
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(prevProject)}
+                  className="group inline-flex min-w-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+                >
+                  <ArrowLeft
+                    className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-x-0.5"
+                    strokeWidth={1.8}
+                  />
+                  <span className="truncate">{prevProject.title}</span>
+                </button>
+
+                <span className="hidden shrink-0 font-mono text-[10px] text-[var(--ink-muted)] tabular-nums sm:inline">
+                  {currentIndex + 1} / {projects.length}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(nextProject)}
+                  className="group inline-flex min-w-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+                >
+                  <span className="truncate">{nextProject.title}</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5"
+                    strokeWidth={1.8}
+                  />
+                </button>
+              </div>
+            )}
           </motion.div>
         </div>
       )}

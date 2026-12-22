@@ -2,6 +2,7 @@ import { ArrowUp, Github } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { SmoothAnchor } from "./SmoothAnchor";
 import { DynamicYear } from "./DynamicYear";
+import { CopyLinkButton } from "./CopyLinkButton";
 
 export function Footer() {
   return (
@@ -19,7 +20,11 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <kbd className="hidden items-center rounded-full border border-[var(--border)] px-2.5 py-1 font-mono text-[10px] text-[var(--ink-muted)] lg:inline-flex">
+            Ctrl+K
+          </kbd>
+          <CopyLinkButton />
           <a
             href={portfolioData.profile.githubUrl}
             target="_blank"

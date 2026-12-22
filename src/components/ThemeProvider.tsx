@@ -46,6 +46,22 @@ function applyThemeClass(theme: Theme) {
     link.href = iconHref;
     document.head.appendChild(link);
   }
+
+  // Keep mobile browser toolbar tint synced with the active Light/Dark theme
+  const themeColor = theme === "dark" ? "#09090b" : "#f4f0eb";
+  const existingThemeMetas = document.querySelectorAll<HTMLMetaElement>(
+    'meta[name="theme-color"]'
+  );
+  if (existingThemeMetas.length > 0) {
+    existingThemeMetas.forEach((meta) => {
+      meta.content = themeColor;
+    });
+  } else {
+    const meta = document.createElement("meta");
+    meta.name = "theme-color";
+    meta.content = themeColor;
+    document.head.appendChild(meta);
+  }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
